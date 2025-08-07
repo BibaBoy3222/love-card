@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Для любимой Таисии</title>
+    <!-- Google Fonts для рукописного стиля -->
+    <link href="https://fonts.googleapis.com/css?family=Pacifico&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+    <!-- Декоративные фоны -->
+    <div class="bg-blob" style="left:-110px;top:-70px;"></div>
+    <div class="bg-blob bg-blob2"></div>
+
+    <div id="hearts"></div>
+    <div class="card-container">
+        <div class="card-page active" id="cover">
+            <h1 class="fancy-title">Для любимой Таисии 💗</h1>
+            <p class="subtitle">Открой и узнай,<br>почему ты самая особенная!</p>
+            <button class="main-btn" onclick="heartBurstAtElement(this); nextPage();">Открыть</button>
+        </div>
+        <div class="card-page" id="reason1">
+            <h2>Почему я тебя люблю?</h2>
+            <h2>Причина №1</h2>
+            <svg class="icon-heart" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 53C32 53 6 34.5 6 19.5C6 10.29 14.29 2 23.5 2C29.19 2 32 7.5 32 7.5C32 7.5 34.81 2 40.5 2C49.71 2 58 10.29 58 19.5C58 34.5 32 53 32 53Z"
+                    fill="#ff7db2" stroke="#e75480" stroke-width="2"/>
+            </svg>
+            <p class="reason-text">Ты прекрасно выглядишь, я бы смотрел на тебя бесконечно</p>
+            <button class="nav-btn" onclick="heartBurstAtElement(this); prevPage();">← Назад</button>
+            <button class="nav-btn" onclick="heartBurstAtElement(this); nextPage();">Далее →</button>
+        </div>
+        <div class="card-page" id="reason2">
+            <h2>Почему я тебя люблю?</h2>
+            <h2>Причина №2</h2>
+            <svg class="icon-heart" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 53C32 53 6 34.5 6 19.5C6 10.29 14.29 2 23.5 2C29.19 2 32 7.5 32 7.5C32 7.5 34.81 2 40.5 2C49.71 2 58 10.29 58 19.5C58 34.5 32 53 32 53Z"
+                    fill="#ff7db2" stroke="#e75480" stroke-width="2"/>
+            </svg>
+            <p class="reason-text">Каждый проведенный день с тобой - удивительный</p>
+            <button class="nav-btn" onclick="heartBurstAtElement(this); prevPage();">← Назад</button>
+            <button class="nav-btn" onclick="heartBurstAtElement(this); nextPage();">Далее →</button>
+        </div>
+        <div class="card-page" id="reason3">
+            <h2>Почему я тебя люблю?</h2>
+            <h2>Причина №3</h2>
+            <svg class="icon-heart" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 53C32 53 6 34.5 6 19.5C6 10.29 14.29 2 23.5 2C29.19 2 32 7.5 32 7.5C32 7.5 34.81 2 40.5 2C49.71 2 58 10.29 58 19.5C58 34.5 32 53 32 53Z"
+                    fill="#ff7db2" stroke="#e75480" stroke-width="2"/>
+            </svg>
+            <p class="reason-text">Ты делаешь меня счастливым каждый день</p>
+            <button class="nav-btn" onclick="heartBurstAtElement(this); prevPage();">← Назад</button>
+            <button class="nav-btn" onclick="heartBurstAtElement(this); nextPage();">Далее →</button>
+        </div>
+        <div class="card-page" id="final">
+            <h2 class="fancy-title">Моё главное признание</h2>
+            <svg class="icon-heart" viewBox="0 0 64 58" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M32 53C32 53 6 34.5 6 19.5C6 10.29 14.29 2 23.5 2C29.19 2 32 7.5 32 7.5C32 7.5 34.81 2 40.5 2C49.71 2 58 10.29 58 19.5C58 34.5 32 53 32 53Z"
+                    fill="#ff7db2" stroke="#e75480" stroke-width="2"/>
+            </svg>
+            <p class="main-text">Ты первая о чем я думаю утром,<br>и последнее о чем я думаю перед сном</p>
+            <p class="footer-love">Ты только помни, я всегда где-то рядом, даже в безмолвии серого дня, чтобы со мной не случилось, частица меня всегда у тебя 💖</p>
+            <button class="main-btn" onclick="heartBurstAtElement(this); goToStart();">Сначала</button>
+        </div>
+    </div>
+    <!-- Индикатор страниц -->
+    <div class="page-indicator" id="pageIndicator"></div>
+    <script src="hearts.js"></script>
+    <script src="{{ url_for('static', filename='swipe.js') }}"></script>
+    <script>
+        // Навигация между страницами + индикатор + свайпы
+        let page = 0;
+        const pages = document.querySelectorAll('.card-page');
+        const indicator = document.getElementById('pageIndicator');
+
+        function updateIndicator() {
+            indicator.innerHTML = '';
+            for (let i = 0; i < pages.length; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'page-dot' + (i === page ? ' active' : '');
+                indicator.appendChild(dot);
+            }
+        }
+
+        function showPage(idx, direction = 'none') {
+            pages.forEach((p, i) => {
+                p.classList.remove('active', 'slide-left', 'slide-right');
+                if (i === idx) {
+                    p.classList.add('active');
+                    if (direction === 'left') p.classList.add('slide-left');
+                    if (direction === 'right') p.classList.add('slide-right');
+                }
+            });
+            page = idx;
+            updateIndicator();
+        }
+        function nextPage() {
+            if (page < pages.length - 1) showPage(page + 1, 'left');
+        }
+        function prevPage() {
+            if (page > 0) showPage(page - 1, 'right');
+        }
+        function goToStart() {
+            showPage(0, 'right');
+        }
+        // Инициализация
+        showPage(0);
+
+        // Свайпы (простая поддержка для мобильных)
+        let touchStartX = 0;
+        let touchEndX = 0;
+        document.querySelector('.card-container').addEventListener('touchstart', e => {
+            touchStartX = e.changedTouches[0].screenX;
+        });
+        document.querySelector('.card-container').addEventListener('touchend', e => {
+            touchEndX = e.changedTouches[0].screenX;
+            if (touchEndX < touchStartX - 40) nextPage();
+            if (touchEndX > touchStartX + 40) prevPage();
+        });
+
+        // Показывать подсказку о свайпе на мобильных (только 1 раз)
+        if(window.innerWidth < 600 && !localStorage.getItem('swipeHint')){
+            const hint = document.createElement('div');
+            hint.style.cssText = 'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#fff3fae8;color:#e75480;padding:10px 24px;border-radius:22px;font-size:1em;box-shadow:0 2px 12px #ffd3e57a;z-index:99;animation:pulse 1.5s infinite;';
+            hint.textContent = "Можно листать свайпом →";
+            document.body.appendChild(hint);
+            setTimeout(()=>{hint.remove();localStorage.setItem('swipeHint','1');}, 4200);
+        }
+    </script>
+</body>
+</html>
